@@ -1,0 +1,79 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Build Hospital Server (Windows)",
+      "type": "shell",
+      "command": "gcc",
+      "args": [
+        "src/server.c",
+        "-o", "hospital_server.exe",
+        "-lws2_32",
+        "-Wall",
+        "-O2"
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      },
+      "problemMatcher": "$gcc",
+      "windows": {
+        "command": "gcc",
+        "args": [
+          "src/server.c",
+          "-o", "hospital_server.exe",
+          "-lws2_32",
+          "-Wall",
+          "-O2"
+        ]
+      }
+    },
+    {
+      "label": "Build Hospital Server (Linux/Mac)",
+      "type": "shell",
+      "command": "gcc",
+      "args": [
+        "src/server.c",
+        "-o", "hospital_server",
+        "-Wall",
+        "-O2"
+      ],
+      "group": "build",
+      "problemMatcher": "$gcc"
+    },
+    {
+      "label": "Run Hospital Server (Windows)",
+      "type": "shell",
+      "command": "hospital_server.exe",
+      "dependsOn": "Build Hospital Server (Windows)",
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      }
+    },
+    {
+      "label": "Run Hospital Server (Linux/Mac)",
+      "type": "shell",
+      "command": "./hospital_server",
+      "dependsOn": "Build Hospital Server (Linux/Mac)",
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      }
+    },
+    {
+      "label": "Create data directory",
+      "type": "shell",
+      "command": "mkdir",
+      "args": ["-p", "data"],
+      "windows": {
+        "command": "cmd",
+        "args": ["/c", "if not exist data mkdir data"]
+      }
+    }
+  ]
+}
